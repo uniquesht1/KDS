@@ -8,7 +8,7 @@ from orders.models import Order
 from orders.tasks import export_daily_settlement_report
 
 
-@pytest.mark.django_db
+@pytest.mark.django_db(transaction=True)
 def test_idempotent_order_creation():
     client = APIClient()
     payload = {
